@@ -264,6 +264,7 @@ class DownloadEngine(
                     unavailable = 0
                     continue
                 }
+                if (reduceOn503 && e.httpCode == 200) throw ReduceConnections()
                 throw e
             } catch (e: IOException) {
                 currentCoroutineContext().ensureActive() // an aborted call surfaces as IOException("Canceled")
